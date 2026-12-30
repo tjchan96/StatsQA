@@ -17,23 +17,21 @@ if (!app) throw new Error("Missing #app container");
 app.innerHTML = `
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="https://worldincharts.com" title="Back to World in Charts hub">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>World in Charts</span>
-      </a>
-      <nav class="nav" aria-label="Sites">
-        <a href="https://history.worldincharts.com" title="Switch to HistoryFlow">History</a>
-        <a class="active" href="./" aria-current="page" title="StatsQA (current site)">Stats</a>
+      <a class="brand" href="https://weirengames.com/">WeirenGames</a>
+      <nav class="nav" aria-label="Main">
+        <a href="https://weirengames.com/">Games</a>
+        <a href="https://history.weirengames.com/">History</a>
+        <a class="active" href="./" aria-current="page">Stats</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <p class="eyebrow">stats.worldincharts.com · Our World in Data (CC BY 4.0)</p>
+      <p class="eyebrow">Our World in Data (CC BY 4.0)</p>
       <h1>StatsQA</h1>
       <p class="lede">
-        Ask a statistics question in plain English. Every number is computed directly from static Our World in Data series in your browser — no model ever invents a number.
+        Ask a statistics question in plain English. Every number is computed directly from static Our World in Data series. No number is ever invented.
       </p>
     </section>
 
@@ -65,7 +63,7 @@ app.innerHTML = `
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>StatsQA · stats.worldincharts.com</span>
+      <span>StatsQA</span>
       <span>Static browser-only queries · Every chart cites its Our World in Data source</span>
     </div>
   </footer>
@@ -129,7 +127,7 @@ async function runQuery(
       const e = catalog.entities.find((x) => x.code === code);
       if (e) placeIds.push(e.id);
     }
-    parsed.notes.push("No country specified — showing default comparison (USA, China, India, Germany, World).");
+    parsed.notes.push("No country specified: showing default comparison (USA, China, India, Germany, World).");
   }
 
   const y0 = parsed.years ? parsed.years[0] : Math.max(seriesMeta.minYear, seriesMeta.maxYear - 40);
@@ -160,7 +158,7 @@ async function runQuery(
       label: entityMap.get(eid)?.name ?? `#${eid}`,
       value: val,
     }));
-    chartTitle = `${parsed.operation === "rank_top" ? "Top" : "Bottom"} ${items.length} — ${seriesMeta.title} (${targetYear})`;
+    chartTitle = `${parsed.operation === "rank_top" ? "Top" : "Bottom"} ${items.length}: ${seriesMeta.title} (${targetYear})`;
     chartHtml = renderBarChart(items, seriesMeta.unit);
     formulaNote = `Template: ORDER BY value ${parsed.operation === "rank_top" ? "DESC" : "ASC"} LIMIT ${parsed.limit} WHERE year = ${targetYear}`;
   } else if (parsed.operation === "change" || parsed.operation === "pct_change") {
@@ -181,7 +179,7 @@ async function runQuery(
     }
     items.sort((a, b) => b.value - a.value);
     const outUnit = parsed.operation === "pct_change" ? "%" : seriesMeta.unit;
-    chartTitle = `${seriesMeta.title} — ${parsed.operation === "pct_change" ? "% change" : "change"} (${y0}–${y1})`;
+    chartTitle = `${seriesMeta.title}: ${parsed.operation === "pct_change" ? "% change" : "change"} (${y0}–${y1})`;
     chartHtml = renderBarChart(items, outUnit);
     formulaNote =
       parsed.operation === "pct_change"

@@ -1,6 +1,6 @@
 import { formatVal } from "./types";
 
-const COLORS = ["#1e5b8a", "#b85a2b", "#3d7a5a", "#8f4a7a", "#c4882b", "#2f7d8c", "#9c3b3b"];
+const COLORS = ["#5b9dff", "#f08a4b", "#5fc08a", "#d583bd", "#e6b450", "#4fc0cf", "#e57373"];
 
 export interface LineSeriesData {
   label: string;
@@ -124,7 +124,7 @@ export function renderBarChart(items: BarItem[], unit: string): string {
   const bars = items.map((d, i) => {
     const y = padT + i * rowH;
     const bw = Math.max(2, (Math.abs(d.value) / maxAbs) * innerW);
-    const color = d.value < 0 ? "#b85a2b" : "#1e5b8a";
+    const color = d.value < 0 ? "#f08a4b" : "#5b9dff";
     const valStr = formatVal(d.value, unit);
     return `
       <g>
