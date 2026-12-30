@@ -20,7 +20,7 @@ A free static website, hosted on GitHub alone, where a person types a stats ques
 
 ## Architecture
 
-Everything is static files on GitHub Pages (`stats.weirengames.com`); all work happens in the reader's browser, and a nightly job keeps the data fresh.
+Everything is static files on GitHub Pages (`weirengames.com/stats/`); all work happens in the reader's browser, and a nightly job keeps the data fresh.
 
 | Part | Runs where | Does |
 | --- | --- | --- |
@@ -73,7 +73,7 @@ A question becomes one small structured query; the numbers come only from the ma
 
 Each step ends with a check that proves it works. Steps 1–6 make a working site with no LLM; step 7 adds the model.
 
-- [ ] **1. Repo and hosting.** A new public repo on the existing GitHub account, with GitHub Pages turned on (`stats.weirengames.com`). *Done when* a placeholder page loads at its Pages URL.
+- [ ] **1. Repo and hosting.** A new public repo on the existing GitHub account, with GitHub Pages turned on (`weirengames.com/stats/`). *Done when* a placeholder page loads at its Pages URL.
 - [ ] **2. Nightly data job.** A GitHub Actions workflow fetches the chosen OWID series and writes `catalog.json` and the Parquet files. *Done when* a manual run commits fresh files and every entry has all its provenance fields.
 - [ ] **3. Embeddings.** The same job builds `embeddings.bin` from each entry's title, description and keywords. *Done when* the 20 test questions find the right series in their top 3.
 - [ ] **4. Query and data in the browser.** The page loads the catalog, finds a series and reads its Parquet file with DuckDB-WASM. *Done when* a test question returns the right rows in under 2 s on a laptop.

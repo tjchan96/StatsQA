@@ -2,8 +2,8 @@
 
 Static stats Q&A site computing charts directly from Our World in Data Parquet files in the browser.
 
-- **Domain:** `https://stats.weirengames.com`
-- **Hub:** `https://weirengames.com`
+- **Domain:** `https://weirengames.com/stats/`
+- **Hub:** `WorldInCharts`, which builds and publishes this page. After pushing here: `gh workflow run pages.yml -R tjchan96/WorldInCharts`
 - **Plan:** [Docs/Plan.md](Docs/Plan.md)
 - **Decisions:** [Docs/Decisions.md](Docs/Decisions.md)
 
